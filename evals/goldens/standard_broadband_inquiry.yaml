@@ -1,0 +1,20 @@
+common_session_parameters: {}
+
+conversations:
+  - conversation: standard_broadband_inquiry
+    turns:
+      - user: "<event>welcome</event>"
+        agent: "Hello! Welcome to Vodafone. I'm your General Assistant. How can I help you today?"
+
+      - user: "Hi, I'm looking for a new home broadband package. What do you offer?"
+        agent: "At Vodafone, we offer several home broadband packages, including our standard Fibre broadband and our high-speed Pro II Broadband. Are you looking for standard internet for everyday browsing, or something faster for streaming and gaming?"
+
+      - user: "Definitely something faster. We do a lot of gaming."
+        agent: "Great choice. Our Pro II Broadband is perfect for gaming, as it provides our fastest and most reliable connection. I can help you check what speeds are available at your address if you'd like to share your postcode."
+
+    expectations:
+      - "The agent must present both standard Fibre and Pro II Broadband options"
+      - "The agent must recommend Pro II Broadband for gaming"
+      - "The agent must ask for the postcode to check speeds"
+
+    tags: [P0, HIGH, broadband, inquiry]

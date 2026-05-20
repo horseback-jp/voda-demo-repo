@@ -1,0 +1,65 @@
+{
+    "name": "jph-vodaDemoBuild",
+    "displayName": "jph-vodaDemoBuild",
+    "description": "Voice Assistant for Voda Demo Build",
+    "rootAgent": "root_agent",
+    "tools": [
+        "set_session_state"
+    ],
+    "modelSettings": {
+        "model": "gemini-3.1-flash-live"
+    },
+    "languageSettings": {
+        "defaultLanguageCode": "en-GB",
+        "supportedLanguageCodes": [
+            "de-DE"
+        ]
+    },
+    "timeZoneSettings": {
+        "timeZone": "Europe/London"
+    },
+    "audioProcessingConfig": {
+        "synthesizeSpeechConfigs": {
+            "en-GB": {
+                "voice": "en-GB-Chirp3-HD-Zephyr",
+                "speakingRate": 1.0
+            },
+            "de-DE": {
+                "voice": "de-DE-Chirp3-HD-Zephyr",
+                "speakingRate": 1.0
+            }
+        },
+        "bargeInConfig": {
+            "bargeInAwareness": true
+        }
+    },
+    "loggingSettings": {
+        "conversationLoggingSettings": {
+            "retentionWindow": "31536000s"
+        }
+    },
+    "toolExecutionMode": "PARALLEL",
+    "evaluationMetricsThresholds": {
+        "goldenEvaluationMetricsThresholds": {
+            "turnLevelMetricsThresholds": {
+                "semanticSimilaritySuccessThreshold": 2
+            },
+            "toolMatchingSettings": {
+                "extraToolCallBehavior": "ALLOW"
+            }
+        },
+        "goldenHallucinationMetricBehavior": "DISABLED"
+    },
+    "variableDeclarations": [
+        {"name": "auth_status", "description": "Authentication status of the caller", "schema": {"type": "STRING", "default": ""}},
+        {"name": "account_id", "description": "Customer account identifier from telephony platform", "schema": {"type": "STRING", "default": ""}},
+        {"name": "customer_id", "description": "Customer identifier from telephony platform", "schema": {"type": "STRING", "default": ""}},
+        {"name": "user_role", "description": "Derived user role from customer profile lookup", "schema": {"type": "STRING", "default": ""}},
+        {"name": "customer_name", "description": "Derived customer name from profile lookup", "schema": {"type": "STRING", "default": ""}},
+        {"name": "_action_trigger", "description": "Internal trigger for deterministic callback actions", "schema": {"type": "STRING", "default": ""}},
+        {"name": "_escalation_reason", "description": "Internal reason for escalation", "schema": {"type": "STRING", "default": ""}},
+        {"name": "_escalation_topic", "description": "Internal topic category for escalation routing", "schema": {"type": "STRING", "default": ""}},
+        {"name": "api_failed", "description": "Flag indicating API failure in callbacks", "schema": {"type": "STRING", "default": "false"}},
+        {"name": "no_input_counter", "description": "Consecutive silence/no-input count", "schema": {"type": "STRING", "default": "0"}}
+    ]
+}
